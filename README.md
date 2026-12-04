@@ -59,7 +59,7 @@ python3.11 -m venv .venv
 
 ## 部署（ECS）
 
-1. `bash deploy/setup.sh`（Python 3.11 venv + CPU torch + 依赖）。
+1. `bash deploy/setup.sh`（Python 3.11 venv + CPU torch + 依赖）。本机 Python 装在 `~/.local/python311/bin/python3`，setup 脚本自动使用；可用 `PYTHON_BIN` 覆盖。
 2. `bash scripts/download_model.sh --yes` 下载模型（约 900 MB，需明确同意）。
 3. 写 `.env`（权限 600）：`ASR_API_KEY`、`ASR_MODEL_DIR=<项目>/models/SenseVoiceSmall`、
    `ASR_PORT=8765`、`ASR_REQUIRE_KEY=1`。

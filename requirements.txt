@@ -3,3 +3,4 @@ torch==2.6.0+cpu
 modelscope
 pypinyin
 pytest
+kaldi-native-fbank==1.23.3
