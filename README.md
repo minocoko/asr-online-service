@@ -55,3 +55,21 @@ python3.11 -m venv .venv
 ```bash
 .venv/bin/pytest -q
 ```
+
+
+## 部署（ECS）
+
+1. `bash deploy/setup.sh`（Python 3.11 venv + CPU torch + 依赖）。
+2. `bash scripts/download_model.sh --yes` 下载模型（约 900 MB，需明确同意）。
+3. 写 `.env`（权限 600）：`ASR_API_KEY`、`ASR_MODEL_DIR=<项目>/models/SenseVoiceSmall`、
+   `ASR_PORT=8765`、`ASR_REQUIRE_KEY=1`。
+4. `sudo cp deploy/sense-voice-asr.service /etc/systemd/system/ && sudo systemctl daemon-reload && sudo systemctl enable --now sense-voice-asr`。
+5. `sudo cp deploy/asr.conf /etc/nginx/conf.d/ && sudo nginx -t && sudo systemctl reload nginx`。
+6. DNS A 记录 `asr.socx.vip` → ECS EIP；`curl https://asr.socx.vip/health` 验证。
+
+nginx 复用 ECS 已有的 `*.socx.vip` 证书，不引入 Cloudflare / certbot / Docker。
+
+## A/B 门禁
+
+切换跟读座之前必须跑 `scripts/ab_check.py`：20 条截断缺陷检出 20/20、9 条干净样本误报 0/9。
+未达标则本服务仅作通用 API，不切跟读座。
