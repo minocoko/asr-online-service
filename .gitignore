@@ -1,0 +1,8 @@
+.venv/
+models/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+ab-samples/*.mp3
+ab-samples/*.wav

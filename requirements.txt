@@ -1,0 +1,5 @@
+funasr==1.4.29
+torch==2.6.0+cpu
+modelscope
+pypinyin
+pytest
