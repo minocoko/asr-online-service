@@ -1,28 +1,22 @@
 [Unit]
-Description=SenseVoiceSmall online ASR service
+Description=SenseVoiceSmall online ASR service (FastAPI + uvicorn)
 After=network-online.target
 Wants=network-online.target
 
 [Service]
-Type=notify
+Type=exec
 User=dev
 WorkingDirectory=/home/dev/project/sense-voice-small-online-service
 EnvironmentFile=/home/dev/project/sense-voice-small-online-service/.env
-ExecStart=/home/dev/project/sense-voice-small-online-service/.venv/bin/gunicorn \
-    -w 2 \
-    -k gevent \
-    --bind 127.0.0.1:8765 \
-    --timeout 120 \
-    --graceful-timeout 30 \
-    --keep-alive 5 \
-    --max-requests 1000 \
-    --max-requests-jitter 50 \
-    --preload \
-    --access-logfile - \
-    --error-logfile - \
-    wsgi:application
+ExecStart=/home/dev/project/sense-voice-small-online-service/.venv/bin/uvicorn app:app \
+    --host 127.0.0.1 --port 8765 \
+    --workers 2 \
+    --timeout-graceful-shutdown 30 \
+    --log-level info
 Restart=on-failure
 RestartSec=3
+# 模型每 worker 约 1.5GB RSS，2 worker + 系统余量 < 8GB；防止瞬时双份加载打满内存
+MemoryMax=6G
 StandardOutput=journal
 StandardError=journal
 

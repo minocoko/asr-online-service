@@ -1,6 +1,6 @@
 # SenseVoiceSmall 在线 ASR 服务
 
-独立通用 ASR HTTP API：FunASR + PyTorch CPU，部署在阿里云 ECS，域名 `asr.socx.vip`。
+独立通用 ASR HTTP API：FastAPI + uvicorn（多进程）+ FunASR + PyTorch CPU，部署在阿里云 ECS，域名 `asr.socx.vip`。
 
 ## 接口
 
@@ -36,7 +36,7 @@ curl -sS -X POST https://asr.socx.vip/v1/audio/transcriptions \
 
 ## 依赖与版本
 
-`funasr==1.4.29`、`torch==2.6.0+cpu`（PyTorch CPU 索引）、`modelscope`、`pypinyin`、`pytest`。
+`funasr==1.4.29`、`torch==2.6.0+cpu`（PyTorch CPU 索引）、`modelscope`、`pypinyin`、`pytest`、`fastapi`、`uvicorn`、`httpx`。
 torch 必须先从 CPU 索引安装，避免拉入 CUDA 依赖：
 
 ```bash
@@ -63,7 +63,7 @@ python3.11 -m venv .venv
 2. `bash scripts/download_model.sh --yes` 下载模型（约 900 MB，需明确同意）。
 3. 写 `.env`（权限 600）：`ASR_API_KEY`、`ASR_MODEL_DIR=<项目>/models/SenseVoiceSmall`、
    `ASR_PORT=8765`、`ASR_REQUIRE_KEY=1`。
-4. `sudo cp deploy/sense-voice-asr.service /etc/systemd/system/ && sudo systemctl daemon-reload && sudo systemctl enable --now sense-voice-asr`。
+4. `sudo cp deploy/sense-voice-asr.service /etc/systemd/system/ && sudo systemctl daemon-reload && sudo systemctl enable --now sense-voice-asr`（unit 以 uvicorn `--workers 2` 运行，每 worker 各加载一份模型，约 1.5 GB RSS/worker）。
 5. `sudo cp deploy/asr.conf /etc/nginx/conf.d/ && sudo nginx -t && sudo systemctl reload nginx`。
 6. DNS A 记录 `asr.socx.vip` → ECS EIP；`curl https://asr.socx.vip/health` 验证。
 

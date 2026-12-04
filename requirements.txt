@@ -4,5 +4,6 @@ modelscope
 pypinyin
 pytest
 kaldi-native-fbank==1.23.3
-gunicorn==21.2.0
-gevent==23.9.1
+fastapi==0.165.1
+uvicorn[standard]==0.55.0
+httpx==0.29.0
