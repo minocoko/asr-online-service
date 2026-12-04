@@ -4,3 +4,5 @@ modelscope
 pypinyin
 pytest
 kaldi-native-fbank==1.23.3
+gunicorn==21.2.0
+gevent==23.9.1

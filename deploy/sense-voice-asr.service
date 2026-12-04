@@ -4,11 +4,23 @@ After=network-online.target
 Wants=network-online.target
 
 [Service]
-Type=simple
+Type=notify
 User=dev
 WorkingDirectory=/home/dev/project/sense-voice-small-online-service
 EnvironmentFile=/home/dev/project/sense-voice-small-online-service/.env
-ExecStart=/home/dev/project/sense-voice-small-online-service/.venv/bin/python asr_service.py --serve
+ExecStart=/home/dev/project/sense-voice-small-online-service/.venv/bin/gunicorn \
+    -w 2 \
+    -k gevent \
+    --bind 127.0.0.1:8765 \
+    --timeout 120 \
+    --graceful-timeout 30 \
+    --keep-alive 5 \
+    --max-requests 1000 \
+    --max-requests-jitter 50 \
+    --preload \
+    --access-logfile - \
+    --error-logfile - \
+    wsgi:application
 Restart=on-failure
 RestartSec=3
 StandardOutput=journal
