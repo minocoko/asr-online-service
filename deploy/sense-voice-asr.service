@@ -6,9 +6,9 @@ Wants=network-online.target
 [Service]
 Type=exec
 User=dev
-WorkingDirectory=/home/dev/project/sense-voice-small-online-service
-EnvironmentFile=/home/dev/project/sense-voice-small-online-service/.env
-ExecStart=/home/dev/project/sense-voice-small-online-service/.venv/bin/uvicorn app:app \
+WorkingDirectory=/home/dev/project/asr-online-service
+EnvironmentFile=/home/dev/project/asr-online-service/.env
+ExecStart=/home/dev/project/asr-online-service/.venv/bin/uvicorn app:app \
     --host 127.0.0.1 --port 8765 \
     --workers 2 \
     --timeout-graceful-shutdown 30 \

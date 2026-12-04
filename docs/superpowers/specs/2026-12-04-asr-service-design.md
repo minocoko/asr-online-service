@@ -62,7 +62,7 @@
 
 ## 4. 架构与组件
 
-目录：`~/project/sense-voice-small-online-service/`（ECS 上的 `/home/dev/project/...`）
+目录：`~/project/asr-online-service/`（ECS 上的 `/home/dev/project/...`）
 
 | 文件 | 职责 |
 |---|---|
