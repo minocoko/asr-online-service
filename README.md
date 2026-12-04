@@ -48,7 +48,7 @@ python3.11 -m venv .venv
 ## 模型
 
 `iic/SenseVoiceSmall`，来源 ModelScope，约 900 MB。下载脚本需显式 `--yes`（见 `scripts/download_model.sh`）。
-模型许可：FunASR MODEL LICENSE v1.1，须保留署名，见 https://github.com/modelscope/FunASR/blob/main/MODEL_LICENSE 。
+模型许可：SenseVoiceSmall 为 Apache-2.0（见 Hugging Face 模型卡 FunAudioLLM/SenseVoiceSmall）。注意 funasr 工具包本身为 MIT，但每个模型权重的许可以各自模型卡为准，不可一概而论。
 
 ## 测试
 
