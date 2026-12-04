@@ -6,3 +6,7 @@ __pycache__/
 .env
 ab-samples/*.mp3
 ab-samples/*.wav
+
+# Task 8 A/B samples and outputs
+ab-samples/
+logs/
